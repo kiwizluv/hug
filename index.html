@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Little Space Made Just For You 🌸</title>
+
+  <!-- Google Fonts: Cormorant Garamond (display) + Quicksand (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Quicksand:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+  <script>
+    /* ── Tailwind custom config ── */
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Cormorant Garamond"', 'serif'],
+            body: ['"Quicksand"', 'sans-serif'],
+          },
+          colors: {
+            blush:   { DEFAULT: '#F2A7BC', light: '#FADED8', dark: '#D97B96' },
+            cream:   { DEFAULT: '#FFF5EC', warm: '#FDE9D4' },
+            lavender:{ DEFAULT: '#C9B8D8', light: '#EDE6F5', dark: '#9B86B3' },
+            rose:    { DEFAULT: '#E8748A', dark: '#C4506A' },
+            sand:    { DEFAULT: '#EDD9C0', warm: '#D4B896' },
+          },
+          keyframes: {
+            'fade-up':  { '0%': { opacity: 0, transform: 'translateY(20px)' }, '100%': { opacity: 1, transform: 'translateY(0)' } },
+            'fade-in':  { '0%': { opacity: 0 }, '100%': { opacity: 1 } },
+            'float':    { '0%,100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-10px)' } },
+            'heartbeat':{ '0%,100%': { transform: 'scale(1)' }, '14%': { transform: 'scale(1.2)' }, '28%': { transform: 'scale(1)' }, '42%': { transform: 'scale(1.15)' }, '70%': { transform: 'scale(1)' } },
+            'rise':     { '0%': { opacity: 1, transform: 'translateY(0) scale(1)' }, '100%': { opacity: 0, transform: 'translateY(-120px) scale(1.4)' } },
+            'shimmer':  { '0%': { backgroundPosition: '-200% center' }, '100%': { backgroundPosition: '200% center' } },
+            'spin-slow':{ '0%': { transform: 'rotate(0deg)' }, '100%': { transform: 'rotate(360deg)' } },
+            'bounce-in':{ '0%': { opacity: 0, transform: 'scale(0.3)' }, '50%': { opacity: 1, transform: 'scale(1.05)' }, '70%': { transform: 'scale(0.9)' }, '100%': { transform: 'scale(1)' } },
+            'wiggle':   { '0%,100%': { transform: 'rotate(-3deg)' }, '50%': { transform: 'rotate(3deg)' } },
+          },
+          animation: {
+            'fade-up':   'fade-up 0.7s ease forwards',
+            'fade-in':   'fade-in 0.6s ease forwards',
+            'float':     'float 3s ease-in-out infinite',
+            'heartbeat': 'heartbeat 1.5s ease infinite',
+            'shimmer':   'shimmer 3s linear infinite',
+            'spin-slow': 'spin-slow 20s linear infinite',
+            'bounce-in': 'bounce-in 0.6s cubic-bezier(0.175,0.885,0.32,1.275) forwards',
+            'wiggle':    'wiggle 0.4s ease-in-out',
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* ── Base reset & defaults ── */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background-color: #FFF5EC;
+      color: #5a3e4b;
+      overflow-x: hidden;
+    }
+
+    /* ── Noise texture overlay ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #FFF5EC; }
+    ::-webkit-scrollbar-thumb { background: #F2A7BC; border-radius: 99px; }
+
+    /* ── Gradient mesh background ── */
+    .mesh-bg {
+      background:
+        radial-gradient(ellipse at 20% 20%, rgba(242,167,188,0.25) 0%, transparent 55%),
+        radial-gradient(ellipse at 80% 10%, rgba(201,184,216,0.2) 0%, transparent 50%),
+        radial-gradient(ellipse at 60% 80%, rgba(237,217,192,0.3) 0%, transparent 50%),
+        radial-gradient(ellipse at 10% 90%, rgba(242,167,188,0.15) 0%, transparent 40%),
+        #FFF5EC;
+    }
+
+    /* ── Display font ── */
+    .font-display { font-family: 'Cormorant Garamond', serif; }
+
+    /* ── Shimmer text ── */
+    .shimmer-text {
+      background: linear-gradient(90deg, #D97B96 0%, #C9B8D8 30%, #E8748A 60%, #D97B96 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 3s linear infinite;
+    }
+
+    /* ── Letter cards ── */
+    .letter-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+    .letter-card:hover { transform: translateY(-6px) rotate(-0.5deg); box-shadow: 0 20px 60px rgba(232,116,138,0.2); }
+    .letter-card:active { transform: scale(0.97); }
+
+    /* ── Letter content panel ── */
+    .letter-panel {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.6s cubic-bezier(0.4,0,0.2,1), opacity 0.5s ease, padding 0.4s ease;
+      opacity: 0;
+    }
+    .letter-panel.open {
+      max-height: 600px;
+      opacity: 1;
+      padding-top: 1rem;
+      padding-bottom: 1rem;
+    }
+
+    /* ── Love reason box ── */
+    #reason-text {
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+    #reason-text.fading {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    /* ── Date card hover ── */
+    .date-card {
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+    .date-card:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 24px 48px rgba(183,120,145,0.22); }
+
+    /* ── Floating hearts ── */
+    .floating-heart {
+      position: fixed;
+      font-size: 1.6rem;
+      pointer-events: none;
+      z-index: 9998;
+      animation: rise 1.8s ease-out forwards;
+    }
+
+    /* ── Hug button ripple ── */
+    .hug-btn {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.3s ease;
+    }
+    .hug-btn:hover { transform: scale(1.05); box-shadow: 0 12px 40px rgba(232,116,138,0.45); }
+    .hug-btn:active { transform: scale(0.97); }
+    .hug-btn::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(255,255,255,0.3) 0%, transparent 70%);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .hug-btn:hover::after { opacity: 1; }
+
+    /* ── Popup overlay ── */
+    #hug-popup {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(90,62,75,0.45);
+      backdrop-filter: blur(8px);
+      z-index: 10000;
+      align-items: center;
+      justify-content: center;
+    }
+    #hug-popup.show { display: flex; }
+    #hug-popup-card {
+      animation: bounce-in 0.6s cubic-bezier(0.175,0.885,0.32,1.275) forwards;
+    }
+
+    /* ── Petal decorations ── */
+    .petal {
+      position: absolute;
+      font-size: 1.1rem;
+      opacity: 0.55;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    /* ── Section entrance ── */
+    .section-enter {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .section-enter.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── Wavy divider ── */
+    .wave-divider svg { display: block; }
+
+    /* ── Scroll to top button ── */
+    #scroll-top {
+      transition: opacity 0.3s, transform 0.3s;
+    }
+  </style>
+</head>
+<body class="mesh-bg">
+
+  <!-- ═══════════════════════════════════════════
+       HERO SECTION
+  ═══════════════════════════════════════════ -->
+  <section id="hero" class="relative min-h-screen flex flex-col items-center justify-center px-6 pt-16 pb-12 overflow-hidden text-center">
+
+    <!-- Decorative floating petals -->
+    <span class="petal" style="top:8%; left:7%; animation-delay:0s;">🌸</span>
+    <span class="petal" style="top:14%; right:10%; animation-delay:1.2s;">🌷</span>
+    <span class="petal" style="bottom:18%; left:5%; animation-delay:0.6s;">✿</span>
+    <span class="petal" style="bottom:12%; right:8%; animation-delay:1.8s;">🌸</span>
+    <span class="petal" style="top:40%; left:2%; animation-delay:2.4s; font-size:0.8rem;">❀</span>
+    <span class="petal" style="top:55%; right:3%; animation-delay:0.9s; font-size:0.9rem;">🌺</span>
+
+    <!-- Soft glow ring -->
+    <div class="absolute w-72 h-72 md:w-96 md:h-96 rounded-full"
+         style="background: radial-gradient(circle, rgba(242,167,188,0.35) 0%, transparent 70%); top:50%; left:50%; transform:translate(-50%,-50%); pointer-events:none;"></div>
+
+    <!-- Badge -->
+    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full mb-8 text-xs font-body font-600 tracking-widest uppercase"
+         style="background:rgba(242,167,188,0.2); border:1px solid rgba(242,167,188,0.5); color:#D97B96; animation: fade-in 0.8s ease forwards;">
+      <span class="animate-heartbeat">♥</span> Made with love from Indonesia
+    </div>
+
+    <!-- Main heading -->
+    <h1 class="font-display text-5xl md:text-7xl lg:text-8xl leading-tight mb-4"
+        style="animation: fade-up 0.8s ease 0.2s both; color:#5a3e4b;">
+      Hello, my
+      <br />
+      <em class="shimmer-text italic">Dear</em>
+    </h1>
+
+    <!-- Sub-heading – replace [Nama Pacar Kamu] -->
+    <div class="font-display text-2xl md:text-3xl italic font-light mb-6"
+         style="color:#C9B8D8; animation: fade-up 0.8s ease 0.4s both;">
+      — <span id="her-name">เธอ ♡</span> —
+    </div>
+
+    <p class="font-body text-base md:text-lg max-w-md leading-relaxed mb-10"
+       style="color:#9b7585; animation: fade-up 0.8s ease 0.6s both;">
+      A virtual space made just for you,<br />
+      when the world gets a bit too heavy. 🌷
+    </p>
+
+    <!-- Scroll cue -->
+    <a href="#letters" class="inline-flex flex-col items-center gap-2 text-sm font-body"
+       style="color:#D97B96; animation: fade-up 0.8s ease 0.8s both; text-decoration:none;">
+      <span>Scroll down, love</span>
+      <span class="animate-bounce">↓</span>
+    </a>
+
+    <!-- Decorative bottom arc -->
+    <div class="wave-divider absolute bottom-0 left-0 right-0 pointer-events-none">
+      <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="width:100%;height:60px;">
+        <path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z" fill="#FADED8" opacity="0.5"/>
+      </svg>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════
+       OPEN WHEN… LETTERS
+  ═══════════════════════════════════════════ -->
+  <section id="letters" class="section-enter relative px-5 py-20 max-w-2xl mx-auto">
+
+    <div class="text-center mb-12">
+      <p class="font-body text-xs tracking-widest uppercase mb-3" style="color:#C9B8D8;">✦ open when ✦</p>
+      <h2 class="font-display text-4xl md:text-5xl" style="color:#5a3e4b;">Letters for You</h2>
+      <p class="font-body text-sm mt-3" style="color:#b89aa5;">Tap a card whenever you need it most 🌸</p>
+    </div>
+
+    <div class="flex flex-col gap-5">
+
+      <!-- Card 1: When you miss me -->
+      <div class="letter-card rounded-3xl p-6" style="background:linear-gradient(135deg,#FFF0F5 0%,#FAE6EE 100%); border:1px solid rgba(242,167,188,0.4);"
+           onclick="toggleLetter('letter1', this)">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">💌</span>
+            <div>
+              <p class="font-body text-xs uppercase tracking-widest mb-0.5" style="color:#D97B96;">Open when…</p>
+              <h3 class="font-display text-xl md:text-2xl" style="color:#5a3e4b;">You miss me</h3>
+            </div>
+          </div>
+          <span id="letter1-icon" class="text-xl transition-transform duration-300" style="color:#D97B96;">＋</span>
+        </div>
+
+        <div id="letter1" class="letter-panel font-body text-sm leading-relaxed" style="color:#7a5564;">
+          <div class="mt-3 p-4 rounded-2xl" style="background:rgba(255,255,255,0.6); border:1px dashed rgba(242,167,188,0.5);">
+            <p class="mb-3">Hey you… 👋</p>
+            <p class="mb-3">
+              If you're reading this because you miss me — good, because that means you're thinking of me,
+              and honestly? I never stop thinking of you either.
+            </p>
+            <p class="mb-3">
+              Right now, somewhere between Indonesia and Thailand, there's a warm little current of
+              love floating through the air, looking for you. That's me. Always reaching for you. 🌊
+            </p>
+            <p class="mb-3">
+              The distance is real. But so is this. So is us. 🤝
+            </p>
+            <p class="text-rose-dark font-semibold">
+              Until I can hold your hand for real — I'm holding it in every message I send. 🤍
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: When you feel sad -->
+      <div class="letter-card rounded-3xl p-6" style="background:linear-gradient(135deg,#F5EEFF 0%,#EDE6F5 100%); border:1px solid rgba(201,184,216,0.5);"
+           onclick="toggleLetter('letter2', this)">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">🫂</span>
+            <div>
+              <p class="font-body text-xs uppercase tracking-widest mb-0.5" style="color:#9B86B3;">Open when…</p>
+              <h3 class="font-display text-xl md:text-2xl" style="color:#5a3e4b;">You're feeling sad</h3>
+            </div>
+          </div>
+          <span id="letter2-icon" class="text-xl transition-transform duration-300" style="color:#9B86B3;">＋</span>
+        </div>
+
+        <div id="letter2" class="letter-panel font-body text-sm leading-relaxed" style="color:#7a5564;">
+          <div class="mt-3 p-4 rounded-2xl" style="background:rgba(255,255,255,0.6); border:1px dashed rgba(201,184,216,0.5);">
+            <p class="mb-3">Sadness visited today, huh? 🌧️ Come here.</p>
+            <p class="mb-3">
+              I want you to know — it's okay. You don't have to be strong every single minute.
+              You're allowed to feel things deeply. That's one of the most beautiful things about you.
+            </p>
+            <p class="mb-4 p-3 rounded-xl text-center text-base font-semibold" style="background:rgba(201,184,216,0.25); color:#7B5EA7;">
+              สู้ๆ นะ, my love. 💜<br />
+              <span class="text-xs font-normal mt-1 block" style="color:#9B86B3;">
+                (Keep going, keep going — I'm always here for you.)
+              </span>
+            </p>
+            <p class="mb-3">
+              This sadness is not permanent. The sun always finds its way back —
+              and so does your smile. I've seen it, and it's worth every km between us.
+            </p>
+            <p class="text-lavender-dark font-semibold">
+              I love you more than any sad day can take away. 🌷
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: When you can't sleep -->
+      <div class="letter-card rounded-3xl p-6" style="background:linear-gradient(135deg,#FFF8EE 0%,#FDE9D4 100%); border:1px solid rgba(237,217,192,0.7);"
+           onclick="toggleLetter('letter3', this)">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">🌙</span>
+            <div>
+              <p class="font-body text-xs uppercase tracking-widest mb-0.5" style="color:#C4956A;">Open when…</p>
+              <h3 class="font-display text-xl md:text-2xl" style="color:#5a3e4b;">You can't sleep</h3>
+            </div>
+          </div>
+          <span id="letter3-icon" class="text-xl transition-transform duration-300" style="color:#C4956A;">＋</span>
+        </div>
+
+        <div id="letter3" class="letter-panel font-body text-sm leading-relaxed" style="color:#7a5564;">
+          <div class="mt-3 p-4 rounded-2xl" style="background:rgba(255,255,255,0.6); border:1px dashed rgba(237,217,192,0.7);">
+            <p class="mb-3">It's late, isn't it? 🌃 The world is quiet but your mind won't stop…</p>
+            <p class="mb-3">
+              Close your eyes for a moment. Imagine me there, sitting beside you.
+              No big words, no distractions — just a warm, steady presence.
+              That's what I'd be.
+            </p>
+            <p class="mb-3">
+              Look at the same moon outside your window. I see it from here too. 🌕
+              That's our tiny bridge across the sky.
+            </p>
+            <p class="mb-3">
+              Take three slow breaths. Let your shoulders drop. You don't have to solve
+              everything tonight. Tonight, you just have to rest.
+            </p>
+            <p class="text-sand-warm font-semibold italic text-base font-display">
+              Goodnight, my love. Dream something beautiful. 🌠
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════
+       REASONS I LOVE YOU
+  ═══════════════════════════════════════════ -->
+  <section id="reasons" class="section-enter relative px-5 py-20 overflow-hidden">
+
+    <!-- Background blob -->
+    <div class="absolute inset-0 pointer-events-none"
+         style="background: radial-gradient(ellipse at 50% 50%, rgba(242,167,188,0.12) 0%, transparent 70%);"></div>
+
+    <div class="max-w-lg mx-auto text-center relative z-10">
+
+      <p class="font-body text-xs tracking-widest uppercase mb-3" style="color:#D97B96;">✦ for you ✦</p>
+      <h2 class="font-display text-4xl md:text-5xl mb-4" style="color:#5a3e4b;">Reasons I Love You</h2>
+      <p class="font-body text-sm mb-10" style="color:#b89aa5;">Tap the button — get a little reminder 🌹</p>
+
+      <!-- Reason display box -->
+      <div class="relative rounded-3xl p-8 mb-8 min-h-36 flex items-center justify-center"
+           style="background:linear-gradient(135deg,#FFF0F5,#FAE6EE); border:1.5px solid rgba(242,167,188,0.45); box-shadow:0 8px 32px rgba(232,116,138,0.12);">
+        <!-- Decorative quote mark -->
+        <span class="absolute top-4 left-6 font-display text-6xl leading-none select-none" style="color:rgba(242,167,188,0.4);">"</span>
+        <p id="reason-text" class="font-display text-xl md:text-2xl italic leading-relaxed relative z-10" style="color:#5a3e4b;">
+          Press the button below to discover a reason ✨
+        </p>
+        <span class="absolute bottom-4 right-6 font-display text-6xl leading-none select-none" style="color:rgba(242,167,188,0.4);">"</span>
+      </div>
+
+      <!-- Counter badge -->
+      <div class="inline-flex items-center gap-1.5 mb-6 text-xs font-body" style="color:#b89aa5;">
+        <span id="reason-counter" class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-semibold"
+              style="background:rgba(242,167,188,0.3); color:#D97B96;">—</span>
+        <span>of 10 reasons</span>
+      </div>
+
+      <button onclick="showReason()"
+              class="font-body font-semibold text-sm px-8 py-4 rounded-full text-white tracking-wide"
+              style="background:linear-gradient(135deg,#E8748A,#D97B96); box-shadow:0 8px 24px rgba(232,116,138,0.35); transition:all 0.3s ease;">
+        ✨ Show me a reason
+      </button>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════
+       VIRTUAL DATE WISHLIST
+  ═══════════════════════════════════════════ -->
+  <section id="dates" class="section-enter px-5 py-20">
+
+    <div class="max-w-2xl mx-auto">
+
+      <div class="text-center mb-12">
+        <p class="font-body text-xs tracking-widest uppercase mb-3" style="color:#C9B8D8;">✦ someday ✦</p>
+        <h2 class="font-display text-4xl md:text-5xl mb-4" style="color:#5a3e4b;">Our Future Dates</h2>
+        <p class="font-body text-sm" style="color:#b89aa5;">Things I can't wait to do with you one day 🗺️</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+
+        <!-- Date Card 1 -->
+        <div class="date-card rounded-3xl overflow-hidden" style="box-shadow:0 8px 24px rgba(183,120,145,0.15);">
+          <div class="relative h-48 overflow-hidden">
+            <img src="images/cafe.jpg"
+                 alt="Cafe date" class="w-full h-full object-cover" loading="lazy"
+                 style="transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.07)'" onmouseout="this.style.transform='scale(1)'"/>
+            <div class="absolute inset-0" style="background:linear-gradient(to top, rgba(90,62,75,0.5) 0%, transparent 60%);"></div>
+            <span class="absolute bottom-3 left-4 text-white text-lg">☕</span>
+          </div>
+          <div class="p-5" style="background:linear-gradient(135deg,#FFF0F5,#FAE6EE);">
+            <h3 class="font-display text-xl mb-1" style="color:#5a3e4b;">Our First Café Date</h3>
+            <p class="font-body text-xs leading-relaxed" style="color:#9b7585;">
+              Sitting across from you, finally — two warm drinks, a shared playlist, and no more timezones.
+            </p>
+          </div>
+        </div>
+
+        <!-- Date Card 2 -->
+        <div class="date-card rounded-3xl overflow-hidden" style="box-shadow:0 8px 24px rgba(183,120,145,0.15);">
+          <div class="relative h-48 overflow-hidden">
+            <img src="images/food.jpg"
+                 alt="Thai food" class="w-full h-full object-cover" loading="lazy"
+                 style="transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.07)'" onmouseout="this.style.transform='scale(1)'"/>
+            <div class="absolute inset-0" style="background:linear-gradient(to top, rgba(90,62,75,0.5) 0%, transparent 60%);"></div>
+            <span class="absolute bottom-3 left-4 text-white text-lg">🍜</span>
+          </div>
+          <div class="p-5" style="background:linear-gradient(135deg,#F5EEFF,#EDE6F5);">
+            <h3 class="font-display text-xl mb-1" style="color:#5a3e4b;">Trying Thai Food Together</h3>
+            <p class="font-body text-xs leading-relaxed" style="color:#9b7585;">
+              You'll teach me what's truly spicy. I'll pretend I'm brave. We'll laugh. A lot.
+            </p>
+          </div>
+        </div>
+
+        <!-- Date Card 3 -->
+        <div class="date-card rounded-3xl overflow-hidden" style="box-shadow:0 8px 24px rgba(183,120,145,0.15);">
+          <div class="relative h-48 overflow-hidden">
+            <img src="images/city.jpg"
+                 alt="Walking city" class="w-full h-full object-cover" loading="lazy"
+                 style="transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.07)'" onmouseout="this.style.transform='scale(1)'"/>
+            <div class="absolute inset-0" style="background:linear-gradient(to top, rgba(90,62,75,0.5) 0%, transparent 60%);"></div>
+            <span class="absolute bottom-3 left-4 text-white text-lg">🚶‍♀️</span>
+          </div>
+          <div class="p-5" style="background:linear-gradient(135deg,#FFF8EE,#FDE9D4);">
+            <h3 class="font-display text-xl mb-1" style="color:#5a3e4b;">Walking Around the City</h3>
+            <p class="font-body text-xs leading-relaxed" style="color:#9b7585;">
+              No map, no plan. Just your hand in mine, getting beautifully lost together.
+            </p>
+          </div>
+        </div>
+
+        <!-- Date Card 4 -->
+        <div class="date-card rounded-3xl overflow-hidden" style="box-shadow:0 8px 24px rgba(183,120,145,0.15);">
+          <div class="relative h-48 overflow-hidden">
+            <img src="images/sunset.jpg"
+                 alt="Sunset together" class="w-full h-full object-cover" loading="lazy"
+                 style="transition:transform 0.5s ease;" onmouseover="this.style.transform='scale(1.07)'" onmouseout="this.style.transform='scale(1)'"/>
+            <div class="absolute inset-0" style="background:linear-gradient(to top, rgba(90,62,75,0.5) 0%, transparent 60%);"></div>
+            <span class="absolute bottom-3 left-4 text-white text-lg">🌅</span>
+          </div>
+          <div class="p-5" style="background:linear-gradient(135deg,#FFF0F5,#EDE6F5);">
+            <h3 class="font-display text-xl mb-1" style="color:#5a3e4b;">Watching a Sunset Together</h3>
+            <p class="font-body text-xs leading-relaxed" style="color:#9b7585;">
+              The same sun we share across our screens — finally painting the sky just for us.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════
+       SEND A HUG
+  ═══════════════════════════════════════════ -->
+  <section id="hug" class="section-enter relative px-5 py-24 text-center overflow-hidden">
+
+    <!-- Decorative ring -->
+    <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+      <div class="w-80 h-80 rounded-full opacity-20 animate-spin-slow"
+           style="border:2px dashed #F2A7BC;"></div>
+    </div>
+    <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+      <div class="w-56 h-56 rounded-full opacity-15 animate-spin-slow"
+           style="border:1.5px dashed #C9B8D8; animation-direction:reverse; animation-duration:14s;"></div>
+    </div>
+
+    <div class="relative z-10 max-w-md mx-auto">
+      <p class="font-body text-xs tracking-widest uppercase mb-3" style="color:#D97B96;">✦ just for you ✦</p>
+      <h2 class="font-display text-4xl md:text-5xl mb-4" style="color:#5a3e4b;">Need a Hug?</h2>
+      <p class="font-body text-sm mb-10 leading-relaxed" style="color:#b89aa5;">
+        I know I can't be there right now.<br />
+        But this button is the closest thing I have. 🤗
+      </p>
+
+      <button id="hug-button" onclick="sendHug()"
+              class="hug-btn inline-flex items-center gap-3 font-body font-semibold text-base px-10 py-5 rounded-full text-white"
+              style="background:linear-gradient(135deg,#E8748A 0%,#C9B8D8 100%); box-shadow:0 12px 40px rgba(232,116,138,0.4);">
+        <span class="text-xl">🤗</span>
+        Send me a Virtual Hug
+        <span class="text-xl">🤗</span>
+      </button>
+
+      <p class="font-body text-xs mt-6" style="color:#d4b0be;">You can press it as many times as you need 💕</p>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════ -->
+  <footer class="px-5 py-12 text-center" style="background:rgba(242,167,188,0.1); border-top:1px solid rgba(242,167,188,0.2);">
+    <p class="font-display text-2xl italic mb-2" style="color:#D97B96;">Made with every piece of my heart</p>
+    <p class="font-body text-xs" style="color:#c4a0af;">🇮🇩 Indonesia → 🇹🇭 Thailand &nbsp;•&nbsp; Distance is just a number. ♡</p>
+    <p class="font-body text-xs mt-2" style="color:#d4b0be;">สู้ๆ นะ · Keep going · Semangat ya sayang</p>
+  </footer>
+
+
+  <!-- ═══════════════════════════════════════════
+       HUG POPUP OVERLAY
+  ═══════════════════════════════════════════ -->
+  <div id="hug-popup" onclick="closePopup(event)">
+    <div id="hug-popup-card" class="relative mx-5 max-w-sm w-full rounded-3xl p-8 text-center"
+         style="background:linear-gradient(135deg,#FFF0F5,#EDE6F5); box-shadow:0 32px 80px rgba(90,62,75,0.35);">
+      <!-- Close -->
+      <button onclick="closePopupBtn()" class="absolute top-4 right-4 w-8 h-8 rounded-full flex items-center justify-center text-sm font-body font-bold"
+              style="background:rgba(242,167,188,0.3); color:#D97B96;">✕</button>
+
+      <!-- Emoji burst -->
+      <div class="text-5xl mb-4 animate-bounce">🤗</div>
+      <h3 class="font-display text-3xl md:text-4xl mb-2" style="color:#5a3e4b;">Hug received!</h3>
+      <p class="font-body text-sm mb-4" style="color:#9b7585;">Virtual hug received, love.</p>
+      <p class="font-display text-xl italic" style="color:#D97B96;">I love you. 🌸</p>
+
+      <!-- Floating mini hearts inside popup -->
+      <div class="flex justify-center gap-4 mt-6 text-xl">
+        <span style="animation: float 2s ease-in-out 0s infinite;">💕</span>
+        <span style="animation: float 2s ease-in-out 0.4s infinite;">💗</span>
+        <span style="animation: float 2s ease-in-out 0.8s infinite;">💕</span>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════
+       SCROLL-TO-TOP BUTTON
+  ═══════════════════════════════════════════ -->
+  <button id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})"
+          class="fixed bottom-6 right-5 w-11 h-11 rounded-full flex items-center justify-center text-white text-sm z-50 opacity-0"
+          style="background:linear-gradient(135deg,#E8748A,#C9B8D8); box-shadow:0 4px 16px rgba(232,116,138,0.4); transform:translateY(20px);">
+    ↑
+  </button>
+
+
+  <!-- ═══════════════════════════════════════════
+       JAVASCRIPT
+  ═══════════════════════════════════════════ -->
+  <script>
+    /* ── Personalisation ── Change her name here! ── */
+    // document.getElementById('her-name').textContent = 'Fern 💕';
+    // ^ Uncomment the line above and replace 'Fern' with her real name.
+
+
+    /* ───────────────────────────────────────────
+       1. LETTER TOGGLE
+    ─────────────────────────────────────────── */
+    function toggleLetter(id, cardEl) {
+      const panel = document.getElementById(id);
+      const iconId = id + '-icon';
+      const iconEl = document.getElementById(iconId);
+      const isOpen = panel.classList.contains('open');
+
+      // Close all first
+      document.querySelectorAll('.letter-panel').forEach(p => p.classList.remove('open'));
+      document.querySelectorAll('[id$="-icon"]').forEach(i => {
+        i.textContent = '＋';
+        i.style.transform = 'rotate(0deg)';
+      });
+
+      // Toggle selected
+      if (!isOpen) {
+        panel.classList.add('open');
+        iconEl.textContent = '−';
+        iconEl.style.transform = 'rotate(180deg)';
+      }
+    }
+
+
+    /* ───────────────────────────────────────────
+       2. LOVE REASONS GENERATOR
+    ─────────────────────────────────────────── */
+    const reasons = [
+      "Because you laugh at my silly jokes even when they're not that funny — and that means everything.",
+      "Because the way you care about the people you love is the most beautiful thing I've ever seen.",
+      "Because you're strong in ways I can only hope to be, even on the days you don't feel it.",
+      "Because you've shown me that love doesn't need proximity to be real — it just needs to be true.",
+      "Because every time I talk to you, the world feels smaller and kinder.",
+      "Because your voice is my favourite sound, no matter how far the signal has to travel.",
+      "Because you are someone worth every kilometre between us and a thousand more.",
+      "Because you remind me to be gentler — with the world, and with myself.",
+      "Because your dreams matter, and watching you chase them makes me fall for you all over again.",
+      "Because when you smile, even through a screen, it feels like sunlight. And I am always cold without it.",
+    ];
+
+    let lastIndex = -1;
+
+    function showReason() {
+      const textEl = document.getElementById('reason-text');
+      const counterEl = document.getElementById('reason-counter');
+
+      // Pick a different reason from the last one
+      let idx;
+      do { idx = Math.floor(Math.random() * reasons.length); } while (idx === lastIndex);
+      lastIndex = idx;
+
+      // Fade out
+      textEl.classList.add('fading');
+
+      setTimeout(() => {
+        textEl.textContent = reasons[idx];
+        counterEl.textContent = idx + 1;
+        textEl.classList.remove('fading');
+      }, 420);
+    }
+
+
+    /* ───────────────────────────────────────────
+       3. HUG BUTTON & FLOATING HEARTS
+    ─────────────────────────────────────────── */
+    const HEART_EMOJIS = ['💕', '💗', '💖', '💝', '🌸', '✨', '💞', '🤍', '🌷', '💓'];
+
+    function spawnFloatingHearts() {
+      const count = 14;
+      for (let i = 0; i < count; i++) {
+        setTimeout(() => {
+          const heart = document.createElement('span');
+          heart.className = 'floating-heart';
+          heart.textContent = HEART_EMOJIS[Math.floor(Math.random() * HEART_EMOJIS.length)];
+          heart.style.left  = Math.random() * 90 + 5 + 'vw';
+          heart.style.bottom = Math.random() * 30 + 10 + 'vh';
+          heart.style.fontSize = (1.2 + Math.random() * 1.4) + 'rem';
+          heart.style.animationDuration = (1.4 + Math.random() * 1.2) + 's';
+          document.body.appendChild(heart);
+          heart.addEventListener('animationend', () => heart.remove());
+        }, i * 90);
+      }
+    }
+
+    function sendHug() {
+      spawnFloatingHearts();
+      setTimeout(() => {
+        document.getElementById('hug-popup').classList.add('show');
+        // Re-trigger bounce animation
+        const card = document.getElementById('hug-popup-card');
+        card.style.animation = 'none';
+        void card.offsetWidth; // reflow
+        card.style.animation = '';
+      }, 400);
+    }
+
+    function closePopup(e) {
+      if (e.target === document.getElementById('hug-popup')) {
+        document.getElementById('hug-popup').classList.remove('show');
+      }
+    }
+    function closePopupBtn() {
+      document.getElementById('hug-popup').classList.remove('show');
+    }
+
+
+    /* ───────────────────────────────────────────
+       4. SCROLL ENTRANCE ANIMATIONS (IntersectionObserver)
+    ─────────────────────────────────────────── */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.section-enter').forEach(el => observer.observe(el));
+
+
+    /* ───────────────────────────────────────────
+       5. SCROLL-TO-TOP BUTTON VISIBILITY
+    ─────────────────────────────────────────── */
+    const scrollTopBtn = document.getElementById('scroll-top');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 400) {
+        scrollTopBtn.style.opacity = '1';
+        scrollTopBtn.style.transform = 'translateY(0)';
+      } else {
+        scrollTopBtn.style.opacity = '0';
+        scrollTopBtn.style.transform = 'translateY(20px)';
+      }
+    });
+
+
+    /* ───────────────────────────────────────────
+       6. LUCIDE ICONS (initialise)
+    ─────────────────────────────────────────── */
+    if (window.lucide) lucide.createIcons();
+  </script>
+</body>
+</html>
